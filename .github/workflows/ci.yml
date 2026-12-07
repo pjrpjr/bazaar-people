@@ -1,0 +1,18 @@
+name: bazaar-people CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run package, MCP, and TG-008 portal checks
+        run: python3 -W error::ResourceWarning -m unittest discover -s tests -q

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bazaar-people | Verified-Only B2B People & Buying-Trigger Engine</title>
+  <style>
+    :root {
+      --bg: #FBFBF8;
+      --surface: #F3F3EF;
+      --ink: #10110F;
+      --muted: #52554E;
+      --accent: #118453;
+      --border: #D9DAD3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    h1 { font-size: 38px; line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #FBFBF8; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card h2 { font-size: 17px; margin: 0 0 8px; }
+    .metric { font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { font-weight: 600; color: var(--ink); background: #ECECE6; }
+    pre {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 16px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">Base Mainnet x402 &bull; Pure Python Stdlib &bull; Zero-Dead-Email Billing</span>
+    <h1>Stop Paying Per-Attempt for Dead Emails.</h1>
+    <p class="lead">
+      <strong>bazaar-people</strong> is an open-source, verified-only people enrichment router and buying-trigger
+      outcome engine built on Causal Bazaar. Fail-closed MX, Null-MX RFC 7505, and SMTP nonexistent-canary verification
+      guarantees <strong>$0.00</strong> billing whenever verification fails, with <strong>10% repeat pricing</strong> via
+      cross-tenant ArchiveCache.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/pjrpjr/bazaar-people">View GitHub Repository</a>
+      <a class="btn btn-secondary" href="https://bazaar.fastmesh.dev/x402/catalog">Inspect Live x402 Catalog</a>
+      <a class="btn btn-secondary" href="https://github.com/pjrpjr/causal-bazaar-cards">Monorepo Causal Hands</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="metric">$0.00 Fail-Closed</div>
+        <h2>Strict Verification Gate</h2>
+        <p>Off-domain former-employer hits, disposable domains, Null-MX hosts, 550 bounces, and uncorroborated catch-all guesses never incur charges.</p>
+      </div>
+      <div class="card">
+        <div class="metric">100% -> 10% Cache</div>
+        <h2>Pre-Auth ArchiveCache</h2>
+        <p>First verified resolution bills $0.025. Repeat hits across any agent or tenant cost $0.0025 with credentials stripped pre-hash.</p>
+      </div>
+      <div class="card">
+        <div class="metric">0% BYOK Markup</div>
+        <h2>End-to-End L2 Outcome</h2>
+        <p>Combines verified decision-makers, live Greenhouse/Lever/Ashby/HN triggers, TLS/DMARC witnesses, and CAN-SPAM compliant messaging drafts.</p>
+      </div>
+    </div>
+
+    <h2>Architecture Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Legacy Per-Call Relays</th>
+          <th>bazaar-people (L1 + L2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Unverified / 550 / Off-Domain Miss</td>
+          <td>Full attempt fee billed anyway</td>
+          <td>$0.00 waived (fail-closed)</td>
+        </tr>
+        <tr>
+          <td>Cross-Tenant Repeat Hit</td>
+          <td>Full price repeated per caller</td>
+          <td>10% rate via SQLite WAL ArchiveCache</td>
+        </tr>
+        <tr>
+          <td>Catch-All Trap Protection</td>
+          <td>Reports guessed 250 as deliverable</td>
+          <td>Requires first-party / security.txt / GitHub / OpenPGP VKS proof</td>
+        </tr>
+        <tr>
+          <td>Buying Context &amp; Dispatch</td>
+          <td>Raw JSON only</td>
+          <td>ATS/HN live triggers + DMARC witness + compliant messaging receipt</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Quickstart CLI &amp; MCP</h2>
+    <pre>pip install bazaar-people
+bazaar-people discover resend.com
+bazaar-people verify security@resend.com
+bazaar-people outcome linear.app
+bazaar-people-mcp</pre>
+
+    <footer>
+      Open-source MIT software by <a href="https://github.com/pjrpjr/bazaar-people">pjrpjr/bazaar-people</a>. Settlement rail: Base Mainnet USDC via Causal Bazaar x402.
+    </footer>
+  </main>
+</body>
+</html>

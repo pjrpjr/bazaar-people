@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bazaar-people"
+version = "1.0.0"
+description = "Zero-dependency verified-only people intelligence, ArchiveCache (100%/10%) router & buying-trigger outcome engine replacing treg.people.*"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["people-enrichment", "email-verification", "b2b", "mcp", "x402", "causal-bazaar"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/bazaar-people/"
+Repository = "https://github.com/pjrpjr/bazaar-people"
+
+[project.scripts]
+bazaar-people = "bazaar_people.cli:main"
+bazaar-people-mcp = "bazaar_people.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["bazaar_people*"]
