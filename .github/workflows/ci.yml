@@ -1,10 +1,15 @@
-name: bazaar-people CI
+name: bazaar-people CI & GHCR
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   test:
@@ -16,3 +21,24 @@ jobs:
           python-version: "3.12"
       - name: Run package, MCP, and TG-008 portal checks
         run: python3 -W error::ResourceWarning -m unittest discover -s tests -q
+
+  publish-ghcr:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push OCI image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/pjrpjr/bazaar-people:1.0.1
+            ghcr.io/pjrpjr/bazaar-people:latest

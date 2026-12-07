@@ -1,17 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/bazaar-people",
-  "description": "Verified-only B2B decision-maker verification, 10x ArchiveCache routing, and buying-trigger outcome MCP server.",
+  "title": "bazaar-people Verified People & Buying-Trigger MCP",
+  "description": "Verified-only B2B decision-maker verification ($0 on dead/off-domain misses), 10% ArchiveCache routing, and buying-trigger outcome MCP server.",
+  "websiteUrl": "https://pjrpjr.github.io/bazaar-people/",
   "repository": {
     "url": "https://github.com/pjrpjr/bazaar-people",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
-      "registryType": "pypi",
-      "identifier": "bazaar-people",
-      "version": "1.0.0",
+      "registryType": "oci",
+      "identifier": "ghcr.io/pjrpjr/bazaar-people:1.0.1",
       "transport": {
         "type": "stdio"
       }

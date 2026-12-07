@@ -16,7 +16,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 
 class TestBazaarPeoplePackageAndPortal(unittest.TestCase):
     def test_version_and_mcp_manifest_under_2500_bytes(self) -> None:
-        self.assertEqual(__version__, "1.0.0")
+        self.assertEqual(__version__, "1.0.1")
         tools_bytes = len(json.dumps(TOOLS).encode("utf-8"))
         self.assertLess(tools_bytes, 2500)
         init_resp = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
@@ -24,10 +24,11 @@ class TestBazaarPeoplePackageAndPortal(unittest.TestCase):
         list_resp = handle_rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
         self.assertEqual(len(list_resp["result"]["tools"]), 4)
 
-    def test_server_json_schema_matches_pypi_stdio(self) -> None:
+    def test_server_json_schema_matches_oci_stdio(self) -> None:
         sdata = json.loads((_REPO_ROOT / "server.json").read_text(encoding="utf-8"))
         self.assertEqual(sdata["name"], "io.github.pjrpjr/bazaar-people")
-        self.assertEqual(sdata["packages"][0]["identifier"], "bazaar-people")
+        self.assertEqual(sdata["packages"][0]["registryType"], "oci")
+        self.assertEqual(sdata["packages"][0]["identifier"], "ghcr.io/pjrpjr/bazaar-people:1.0.1")
         self.assertEqual(sdata["packages"][0]["transport"]["type"], "stdio")
 
     def test_treg_dropin_rejects_ssrf_with_zero_charge(self) -> None:

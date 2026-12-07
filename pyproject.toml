@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bazaar-people"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-dependency verified-only people intelligence, ArchiveCache (100%/10%) router & buying-trigger outcome engine replacing treg.people.*"
 readme = "README.md"
 license = {text = "MIT"}
