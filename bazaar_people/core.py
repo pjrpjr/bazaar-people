@@ -349,8 +349,11 @@ def redact_secrets(value: Any) -> Any:
 
 def _resolve_default_cache_db() -> Path:
     preferred = Path("/root/ainaive-work/bazaar-hand-runner/state")
-    if preferred.is_dir() and os.access(preferred, os.W_OK):
-        return preferred / "people_archive_cache.sqlite3"
+    try:
+        if preferred.is_dir() and os.access(preferred, os.W_OK):
+            return preferred / "people_archive_cache.sqlite3"
+    except OSError:
+        pass
     return Path(tempfile.gettempdir()) / "bazaar_people_archive.sqlite3"
 
 
