@@ -41,7 +41,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/pjrpjr/bazaar-people:1.0.1
+            ghcr.io/pjrpjr/bazaar-people:1.0.2
             ghcr.io/pjrpjr/bazaar-people:latest
 
   publish-mcp-registry:

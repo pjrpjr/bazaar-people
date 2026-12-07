@@ -1,0 +1,102 @@
+{
+  "schema_version": "bazaar-people-truth-benchmark/1.0",
+  "generated_at_utc": "2026-12-07T20:45:32Z",
+  "hosted_endpoints": {
+    "l2_outcome_mcp": "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_outcome_v1/mcp",
+    "l1_routed_mcp": "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_routed_v1/mcp",
+    "wallet_fiat_creem": "https://bazaar.fastmesh.dev/wallet"
+  },
+  "observed_incumbent_comparison": {
+    "treg_live_receipt": {
+      "endpoint": "treg.people.email.find",
+      "call_id": "01a2514175cb73afba3a879f377caeed",
+      "charged_micros": 4950,
+      "checked_at_staleness": "2026-10-12",
+      "requires_linkedin_providers_dropped": 13
+    },
+    "saas_seat_incumbents": {
+      "clay_typical_monthly_usd": "149-800/mo seat + enrichment credit traps",
+      "apollo_typical_monthly_usd": "49-119/mo seat + bounce credit leakage",
+      "zoominfo_typical_annual_usd": "15000+/yr annual lock-in"
+    }
+  },
+  "results": [
+    {
+      "case": "verified_decision_maker_resend",
+      "ok": true,
+      "verified": true,
+      "primary_email": "bu@resend.com",
+      "paid_micros": 2500,
+      "cache_hit": true,
+      "latency_ms": 6.05,
+      "legacy_relay_behavior": "Bills full attempt credit ($0.01-$0.15) per lookup, repeats full fee on cross-tenant hits"
+    },
+    {
+      "case": "verified_decision_maker_linear",
+      "ok": true,
+      "verified": true,
+      "primary_email": "axel@linear.app",
+      "paid_micros": 2500,
+      "cache_hit": true,
+      "latency_ms": 3.72,
+      "legacy_relay_behavior": "Bills full attempt credit ($0.01-$0.15) per lookup, repeats full fee on cross-tenant hits"
+    },
+    {
+      "case": "verified_decision_maker_stripe",
+      "ok": true,
+      "verified": true,
+      "primary_email": "stevekaliski@stripe.com",
+      "paid_micros": 2500,
+      "cache_hit": true,
+      "latency_ms": 5.5,
+      "legacy_relay_behavior": "Bills full attempt credit ($0.01-$0.15) per lookup, repeats full fee on cross-tenant hits"
+    },
+    {
+      "case": "cross_tenant_10pct_cache_resend",
+      "ok": true,
+      "verified": true,
+      "primary_email": "bu@resend.com",
+      "paid_micros": 2500,
+      "discount_pct": 90,
+      "cache_hit": true,
+      "latency_ms": 3.86,
+      "legacy_relay_behavior": "Zero cross-tenant cache; charges 100% repeatedly across every agent"
+    },
+    {
+      "case": "trap_550_dead_mailbox",
+      "ok": false,
+      "verified": false,
+      "paid_micros": 0,
+      "error": "EMAIL_VERIFICATION_FAILED",
+      "latency_ms": 870.48,
+      "legacy_relay_behavior": "Often consumes credit per attempt or falsely marks catch-all / stale addresses deliverable"
+    },
+    {
+      "case": "trap_off_domain_former_employer",
+      "ok": false,
+      "verified": false,
+      "paid_micros": 0,
+      "error": "EMAIL_VERIFICATION_FAILED",
+      "latency_ms": 1.9,
+      "legacy_relay_behavior": "Often consumes credit per attempt or falsely marks catch-all / stale addresses deliverable"
+    },
+    {
+      "case": "trap_uncorroborated_catchall_guess",
+      "ok": false,
+      "verified": false,
+      "paid_micros": 0,
+      "error": "EMAIL_VERIFICATION_FAILED",
+      "latency_ms": 808.96,
+      "legacy_relay_behavior": "Often consumes credit per attempt or falsely marks catch-all / stale addresses deliverable"
+    },
+    {
+      "case": "trap_rfc7505_null_mx",
+      "ok": false,
+      "verified": false,
+      "paid_micros": 0,
+      "error": "EMAIL_VERIFICATION_FAILED",
+      "latency_ms": 114.84,
+      "legacy_relay_behavior": "Often consumes credit per attempt or falsely marks catch-all / stale addresses deliverable"
+    }
+  ]
+}

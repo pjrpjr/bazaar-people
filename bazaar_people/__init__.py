@@ -13,7 +13,7 @@ from bazaar_people.core import (
     verify_email_strict,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 
 def find_email(

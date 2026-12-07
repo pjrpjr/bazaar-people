@@ -7,8 +7,26 @@ import argparse
 import json
 import sys
 
-from bazaar_people import discover_company, find_email, outcome_dossier, verify_email
-from bazaar_people.core import call_bazaar_card_sync, execute_l1_routed
+from bazaar_people import discover_company, find_email, outcome_dossier
+from bazaar_people.core import DEFAULT_STORE_URL, call_bazaar_card_sync, default_http_json, execute_l1_routed
+
+
+def fetch_live_pricing(store_url: str = DEFAULT_STORE_URL) -> dict[str, object]:
+    """Return live Creem fiat + Base USDC x402 payment config & direct MCP endpoints."""
+    base = store_url.rstrip("/")
+    st, cfg = default_http_json("GET", f"{base}/api/wallet/payment-config", timeout=10.0)
+    return {
+        "ok": st == 200 and bool(cfg.get("ok")),
+        "http_status": st,
+        "wallet_url": f"{base}/wallet",
+        "direct_mcp": {
+            "l2_outcome_v1": f"{base}/x402/cards/bazaar_people_outcome_v1/mcp",
+            "l1_routed_v1": f"{base}/x402/cards/bazaar_people_routed_v1/mcp",
+        },
+        "creem": cfg.get("creem", {}),
+        "x402": cfg.get("x402", {}),
+        "usdc_base": cfg.get("usdc_base", {}),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,8 +57,13 @@ def main(argv: list[str] | None = None) -> int:
     p_out.add_argument("--last-name", default="")
     p_out.add_argument("--remote", action="store_true")
 
+    p_pay = sub.add_parser("pricing", help="Print live Creem fiat tiers ($9-$249), Base USDC x402 & Direct MCP URLs")
+    p_pay.add_argument("--store-url", default="https://bazaar.fastmesh.dev")
+
     args = parser.parse_args(argv)
-    if args.cmd == "find":
+    if args.cmd == "pricing":
+        res = fetch_live_pricing(args.store_url)
+    elif args.cmd == "find":
         if args.remote:
             res = call_bazaar_card_sync(
                 "bazaar_people_routed_v1",

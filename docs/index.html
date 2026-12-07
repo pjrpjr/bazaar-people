@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>bazaar-people | Verified-Only B2B People & Buying-Trigger Engine</title>
+  <title>bazaar-people | Zero-Bounce Decision-Maker &amp; Buying-Trigger Engine</title>
   <style>
     :root {
       --bg: #FBFBF8;
@@ -21,7 +21,7 @@
       color: var(--ink);
       line-height: 1.55;
     }
-    main { max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 24px 72px; }
     .tag {
       display: inline-block;
       padding: 4px 10px;
@@ -35,11 +35,20 @@
       border-radius: 4px;
     }
     h1 { font-size: 38px; line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    h2 { font-size: 22px; margin: 40px 0 12px; letter-spacing: -0.01em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    .guarantee {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 0 0 28px;
+      font-size: 14px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
     .btn {
       display: inline-block;
-      padding: 10px 18px;
+      padding: 11px 18px;
       font-weight: 600;
       font-size: 14px;
       text-decoration: none;
@@ -48,16 +57,16 @@
     }
     .btn-primary { background: var(--accent); color: #FBFBF8; }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 20px;
     }
-    .card h2 { font-size: 17px; margin: 0 0 8px; }
+    .card h3 { font-size: 17px; margin: 0 0 8px; }
     .metric { font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -66,7 +75,7 @@
       border: 1px solid var(--border);
       font-size: 14px;
     }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { font-weight: 600; color: var(--ink); background: #ECECE6; }
     pre {
       background: var(--ink);
@@ -76,88 +85,132 @@
       overflow-x: auto;
       font-size: 13px;
       line-height: 1.45;
+      margin: 12px 0 24px;
     }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; }
     footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
     a { color: var(--accent); }
   </style>
 </head>
 <body>
   <main>
-    <span class="tag">Base Mainnet x402 &bull; Pure Python Stdlib &bull; Zero-Dead-Email Billing</span>
-    <h1>Stop Paying Per-Attempt for Dead Emails.</h1>
+    <span class="tag">Card / Apple Pay (Creem Live) &bull; Base Mainnet USDC x402 &bull; 1-Click Remote MCP</span>
+    <h1>Stop Burning Clay, Apollo &amp; ZoomInfo Credits on Dead Emails.</h1>
     <p class="lead">
-      <strong>bazaar-people</strong> is an open-source, verified-only people enrichment router and buying-trigger
-      outcome engine built on Causal Bazaar. Fail-closed MX, Null-MX RFC 7505, and SMTP nonexistent-canary verification
-      guarantees <strong>$0.00</strong> billing whenever verification fails, with <strong>10% repeat pricing</strong> via
-      cross-tenant ArchiveCache.
+      <strong>bazaar-people</strong> is an open-source, verified-only decision-maker and buying-trigger engine.
+      Fail-closed DNS MX, RFC 7505 Null-MX, and live SMTP nonexistent-canary verification guarantees
+      <strong>$0.00 charged on every bounce or catch-all miss</strong> &mdash; callable zero-install via hosted
+      Streamable HTTP MCP and funded by Credit Card / Apple Pay (from $9) or Base Mainnet USDC (x402).
     </p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/pjrpjr/bazaar-people">View GitHub Repository</a>
-      <a class="btn btn-secondary" href="https://bazaar.fastmesh.dev/x402/catalog">Inspect Live x402 Catalog</a>
-      <a class="btn btn-secondary" href="https://github.com/pjrpjr/causal-bazaar-cards">Monorepo Causal Hands</a>
+    <div class="guarantee">
+      <strong>Verified-Only $0 on Bounce Guarantee:</strong> 550 mailbox-not-found bounces, off-domain former-employer hits,
+      Null-MX domains, and uncorroborated catch-all guesses fail closed at <strong>$0.00</strong>. Verified repeats drop
+      <strong>90%</strong> via cross-tenant ArchiveCache ($0.025 -&gt; $0.0025 L1 / $0.20 -&gt; $0.02 L2).
     </div>
 
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://bazaar.fastmesh.dev/wallet">Pay by Card / Apple Pay (From $9)</a>
+      <a class="btn btn-secondary" href="https://bazaar.fastmesh.dev/x402/cards/bazaar_people_outcome_v1/mcp">1-Click Direct L2 MCP</a>
+      <a class="btn btn-secondary" href="https://bazaar.fastmesh.dev/arena">Live Provider Arena</a>
+      <a class="btn btn-secondary" href="https://github.com/pjrpjr/bazaar-people">GitHub Repository</a>
+    </div>
+
+    <h2>Dual-Rail Pricing: Global Card / Apple Pay (Creem) or Base USDC x402</h2>
     <div class="grid">
       <div class="card">
-        <div class="metric">$0.00 Fail-Closed</div>
-        <h2>Strict Verification Gate</h2>
-        <p>Off-domain former-employer hits, disposable domains, Null-MX hosts, 550 bounces, and uncorroborated catch-all guesses never incur charges.</p>
+        <div class="metric">$9 Starter Pack</div>
+        <h3>Prepaid Card / Apple Pay</h3>
+        <p>$9 non-expiring credit (~45 uncached L2 dossiers or 360+ L1 lookups). Zero monthly subscription lock-in.</p>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_dSJzhskuczwmXFNUQrBcj">Buy $9 Credit</a>
       </div>
       <div class="card">
-        <div class="metric">100% -> 10% Cache</div>
-        <h2>Pre-Auth ArchiveCache</h2>
-        <p>First verified resolution bills $0.025. Repeat hits across any agent or tenant cost $0.0025 with credentials stripped pre-hash.</p>
+        <div class="metric">$49/mo Pro Tier</div>
+        <h3>$55 Credit + Priority</h3>
+        <p>Built for production outbound agents, CI pipelines, and continuous Ashby/Greenhouse/HN trigger monitors.</p>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_6A983quhQWiEb8d2R163H0">Start Pro ($49)</a>
       </div>
       <div class="card">
-        <div class="metric">0% BYOK Markup</div>
-        <h2>End-to-End L2 Outcome</h2>
-        <p>Combines verified decision-makers, live Greenhouse/Lever/Ashby/HN triggers, TLS/DMARC witnesses, and CAN-SPAM compliant messaging drafts.</p>
+        <div class="metric">$199 Team Pack</div>
+        <h3>$230 Shared Team Credit</h3>
+        <p>All 6 live Creem tiers ($9, $19, $49, $79, $199, $249) plus Base Mainnet USDC (eip155:8453) pay-per-call via x402.</p>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_N8uVpvCs1AFkXfw2rWkeZ">Get Team Pack ($199)</a>
       </div>
     </div>
 
-    <h2>Architecture Comparison</h2>
+    <p class="lead" style="font-size: 14px;">
+      Need $19, $79, $249, or instant Base Mainnet USDC top-up? Open the live billing console at
+      <a href="https://bazaar.fastmesh.dev/wallet">bazaar.fastmesh.dev/wallet</a> or settle x402 directly on Base
+      (<code>0x3A12566500467fa34987BB54791E450680Aa4d7B</code>, <code>eip155:8453</code>).
+    </p>
+
+    <h2>Zero-Install 1-Click Direct MCP Setup</h2>
+    <p class="lead" style="font-size: 15px;">
+      Paste either hosted Streamable HTTP MCP endpoint straight into Claude, Cursor, Windsurf, or Codex (no local runtime required):
+    </p>
+    <pre>{
+  "mcpServers": {
+    "bazaar-people-outcome": {
+      "url": "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_outcome_v1/mcp"
+    },
+    "bazaar-people-router": {
+      "url": "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_routed_v1/mcp"
+    }
+  }
+}</pre>
+
+    <h2>Clay / Apollo / ZoomInfo / Legacy Relays vs. bazaar-people</h2>
     <table>
       <thead>
         <tr>
-          <th>Capability</th>
-          <th>Legacy Per-Call Relays</th>
+          <th>Failure Mode / Pain</th>
+          <th>Clay ($149-$800/mo), Apollo ($49-$119/mo), ZoomInfo, treg.people.*</th>
           <th>bazaar-people (L1 + L2)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Unverified / 550 / Off-Domain Miss</td>
-          <td>Full attempt fee billed anyway</td>
-          <td>$0.00 waived (fail-closed)</td>
+          <td>550 Bounce / Former Employer / Null-MX</td>
+          <td>Consumes enrichment credits or bills attempt fee regardless of failure</td>
+          <td><strong>$0.00 charged</strong> (fail-closed MX, Null-MX &amp; SMTP canary gate)</td>
         </tr>
         <tr>
-          <td>Cross-Tenant Repeat Hit</td>
-          <td>Full price repeated per caller</td>
-          <td>10% rate via SQLite WAL ArchiveCache</td>
+          <td>Catch-All Domain Mirage</td>
+          <td>Reports guessed 250 responses as safe deliverable contacts</td>
+          <td>Blocked at $0 unless backed by first-party page, security.txt, GitHub commit, or OpenPGP VKS</td>
         </tr>
         <tr>
-          <td>Catch-All Trap Protection</td>
-          <td>Reports guessed 250 as deliverable</td>
-          <td>Requires first-party / security.txt / GitHub / OpenPGP VKS proof</td>
+          <td>Cross-Agent Repeat Queries</td>
+          <td>Full seat/credit price repeated per run</td>
+          <td><strong>90% discount</strong> via ArchiveCache ($0.025 -&gt; $0.0025 L1; $0.20 -&gt; $0.02 L2)</td>
         </tr>
         <tr>
-          <td>Buying Context &amp; Dispatch</td>
-          <td>Raw JSON only</td>
-          <td>ATS/HN live triggers + DMARC witness + compliant messaging receipt</td>
+          <td>BYOK Hunter / Apollo Keys</td>
+          <td>Markup lock-in or multi-vendor seat fees</td>
+          <td><strong>0% BYOK markup</strong> + unified cryptographic receipt &amp; SHA-256 evidence</td>
+        </tr>
+        <tr>
+          <td>Buying Signals &amp; DMARC Witness</td>
+          <td>Requires chaining multiple SaaS tools</td>
+          <td>L2 bundles decision-maker + live Ashby/Greenhouse/Lever/HN triggers + DMARC + CAN-SPAM draft ($0.20)</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Quickstart CLI &amp; MCP</h2>
-    <pre>pip install bazaar-people
+    <h2>Local CLI &amp; OCI Quickstart</h2>
+    <pre>pip install "git+https://github.com/pjrpjr/bazaar-people.git"
+bazaar-people pricing --store-url https://bazaar.fastmesh.dev
 bazaar-people discover resend.com
 bazaar-people verify security@resend.com
 bazaar-people outcome linear.app
-bazaar-people-mcp</pre>
+
+# Or run the published OCI container directly via stdio MCP:
+docker run -i --rm ghcr.io/pjrpjr/bazaar-people:1.0.2</pre>
 
     <footer>
-      Open-source MIT software by <a href="https://github.com/pjrpjr/bazaar-people">pjrpjr/bazaar-people</a>. Settlement rail: Base Mainnet USDC via Causal Bazaar x402.
+      MIT open source by <a href="https://github.com/pjrpjr/bazaar-people">pjrpjr/bazaar-people</a> &bull;
+      Registry ID: <code>io.github.pjrpjr/bazaar-people</code> &bull;
+      Fiat (Creem Live) &amp; Base Mainnet USDC (<code>eip155:8453</code>) via <a href="https://bazaar.fastmesh.dev/wallet">bazaar.fastmesh.dev</a>.
     </footer>
   </main>
 </body>
