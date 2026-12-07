@@ -27,6 +27,7 @@ class TestBazaarPeoplePackageAndPortal(unittest.TestCase):
     def test_server_json_schema_matches_oci_stdio(self) -> None:
         sdata = json.loads((_REPO_ROOT / "server.json").read_text(encoding="utf-8"))
         self.assertEqual(sdata["name"], "io.github.pjrpjr/bazaar-people")
+        self.assertLessEqual(len(sdata["description"]), 100)
         self.assertEqual(sdata["packages"][0]["registryType"], "oci")
         self.assertEqual(sdata["packages"][0]["identifier"], "ghcr.io/pjrpjr/bazaar-people:1.0.1")
         self.assertEqual(sdata["packages"][0]["transport"]["type"], "stdio")
